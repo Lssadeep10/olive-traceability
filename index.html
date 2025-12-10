@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olive Oil Blockchain Traceability</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+    }
+
+    /* LOGIN PAGE */
+    #loginPage {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0b6e33, #c2a03d);
+        color: white;
+        text-align: center;
+    }
+
+    #loginBox {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        border-radius: 12px;
+        width: 330px;
+        backdrop-filter: blur(10px);
+    }
+
+    #loginBox input {
+        width: 90%;
+        padding: 10px;
+        border: none;
+        margin-top: 10px;
+        border-radius: 8px;
+    }
+
+    #loginBox button {
+        margin-top: 15px;
+        width: 95%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: gold;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* MAIN PAGE */
+    #mainPage {
+        display: none;
+        padding: 20px;
+    }
+
+    .sectionTitle {
+        font-size: 26px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #0b6e33;
+    }
+
+    /* SUPPLY CHAIN TIMELINE */
+    .timeline {
+        display: flex;
+        overflow-x: auto;
+        gap: 40px;
+        padding: 20px 0;
+        white-space: nowrap;
+    }
+
+    .step {
+        background: white;
+        padding: 20px;
+        min-width: 240px;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        transition: .3s;
+    }
+
+    .step:hover {
+        transform: scale(1.06);
+    }
+
+    .step img {
+        width: 90px;
+        margin-bottom: 12px;
+    }
+
+    /* BLOCKCHAIN BLOCK */
+    .block {
+        background: white;
+        border-left: 6px solid #0b6e33;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .block h3 {
+        margin: 0;
+        color: #0b6e33;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+    <h1>Olive Oil Blockchain Traceability</h1>
+    <p>Enter product details to view full traceability</p>
+
+    <div id="loginBox">
+        <input type="text" id="lotInput" placeholder="Enter Lot Number">
+        <input type="text" id="upcInput" placeholder="Enter UPC Code">
+        <button onclick="login()">View Traceability</button>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainPage">
+    <div class="sectionTitle">Supply Chain Journey</div>
+
+    <div class="timeline">
+
+        <!-- HARVESTING -->
+        <div class="step">
+            <img src="https://img.icons8.com/color/96/tractor.png">
+            <h3>Harvesting</h3>
+            <p>Fresh olives picked from certified farms.</p>
+        </div>
+
+        <!-- PRESSING -->
+        <div class="step">
+            <img src="https://img.icons8.com/color/96/olive-oil.png">
+            <h3>Pressing</h3>
+            <p>Cold pressing within 4 hours of harvest.</p>
+        </div>
+
+        <!-- LAB TEST -->
+        <div class="step">
+            <img src="https://img.icons8.com/color/96/laboratory.png">
+            <h3>Lab Testing</h3>
+            <p>Acidity, purity, and sensory analysis.</p>
+        </div>
+
+        <!-- BOTTLING -->
+        <div class="step">
+            <img src="https://img.icons8.com/color/96/olive-oil-bottle.png">
+            <h3>Bottling</h3>
+            <p>Bottled in dark glass for maximum freshness.</p>
+        </div>
+
+        <!-- DISTRIBUTION -->
+        <div class="step">
+            <img src="https://img.icons8.com/color/96/delivery.png">
+            <h3>Distribution</h3>
+            <p>Cold-chain protected transport.</p>
+        </div>
+
+        <!-- RETAIL -->
+        <div class="step">
+            <img src="https://img.icons8.com/color/96/shop.png">
+            <h3>Retail Shelf</h3>
+            <p>Product available for customers.</p>
+        </div>
+
+    </div>
+
+    <div class="sectionTitle">Blockchain Records</div>
+
+    <div id="blockchainArea"></div>
+
+</div>
+
+<script>
+function login() {
+    let lot = document.getElementById("lotInput").value;
+    let upc = document.getElementById("upcInput").value;
+
+    if (lot === "" || upc === "") {
+        alert("Enter lot & UPC");
+        return;
+    }
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+
+    loadBlockchain();
+}
+
+function loadBlockchain() {
+    let blocks = [
+        {
+            step: "Harvesting",
+            time: "2025-01-10 08:21",
+            location: "Tuscany Farm 14B",
+            temp: "18°C",
+            humidity: "50%",
+            operator: "Farmer ID 8821",
+            cert: "Organic Cert #OLV-221"
+        },
+        {
+            step: "Pressing",
+            time: "2025-01-10 13:44",
+            location: "Tuscan Olive Mill",
+            temp: "22°C",
+            humidity: "45%",
+            operator: "Technician A17",
+            cert: "Pressing Batch #553"
+        },
+        {
+            step: "Lab Test",
+            time: "2025-01-11 09:15",
+            location: "Quality Lab Center",
+            temp: "20°C",
+            humidity: "40%",
+            operator: "LabTech 44B",
+            cert: "Acidity 0.3% - Passed"
+        },
+        {
+            step: "Bottling",
+            time: "2025-01-11 15:33",
+            location: "Packaging Plant",
+            temp: "19°C",
+            humidity: "48%",
+            operator: "Supervisor 991",
+            cert: "Batch BL-992"
+        },
+        {
+            step: "Distribution",
+            time: "2025-01-12 10:05",
+            location: "Transit Hub",
+            temp: "16°C",
+            humidity: "55%",
+            operator: "Driver TR-12",
+            cert: "Cold Chain Maintained"
+        }
+    ];
+
+    let container = document.getElementById("blockchainArea");
+    container.innerHTML = "";
+
+    blocks.forEach((b, i) => {
+        container.innerHTML += `
+            <div class="block">
+                <h3>Block #${i+1}: ${b.step}</h3>
+                <p><strong>Timestamp:</strong> ${b.time}</p>
+                <p><strong>Location:</strong> ${b.location}</p>
+                <p><strong>Temp:</strong> ${b.temp}</p>
+                <p><strong>Humidity:</strong> ${b.humidity}</p>
+                <p><strong>Operator:</strong> ${b.operator}</p>
+                <p><strong>Certificate:</strong> ${b.cert}</p>
+            </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
